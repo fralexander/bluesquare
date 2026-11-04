@@ -12,43 +12,94 @@ const SCORE = {
   quote: 5
 };
 
-
-const spiderwebImage = new Image();
-spiderwebImage.src = "./spiderweb.png";
-
-const ghostImage = new Image();
-ghostImage.src = "./ghost.png";
-
-
 const CARD_THEMES = {
-  pumpkin: {
-    name: "Pumpkin Ritual",
-    style: "vintage",
-    background: "#100804",
-    glow1: "#FF4D00",
-    glow2: "#FF9D00",
-    text: "#FFF0D5",
-    muted: "#D6A77A",
-    frame: "#FF6A00",
-    swatch: "linear-gradient(135deg, #FF4D00 0%, #FF9D00 45%, #100804 100%)"
+  yellow: {
+    name: "Yellow",
+    background: "#17200b",
+    glow1: "#facc15",
+    glow2: "#fde68a",
+    text: "#ffffff",
+    muted: "#fff4b8",
+    swatch: "#facc15"
+  },
+  
+  pink: {
+    name: "Pink",
+    background: "#1f1019",
+    glow1: "#ff66c4",
+    glow2: "#ff3399",
+    text: "#ffffff",
+    muted: "#f4a6d7",
+    swatch: "linear-gradient(135deg, #ff66c4 0%, #ff3399 100%)"
   },
 
-  violet: {
-    name: "Violet Ritual",
-    style: "vintage",
-    background: "#0B0614",
-    glow1: "#8A2BE2",
-    glow2: "#D946EF",
-    text: "#F5E9FF",
-    muted: "#C4A7E8",
-    frame: "#A855F7",
-    swatch: "linear-gradient(135deg, #6D28D9 0%, #D946EF 45%, #0B0614 100%)"
+  green: {
+    name: "Green",
+    background: "#071c13",
+    glow1: "#22c55e",
+    glow2: "#86efac",
+    text: "#ffffff",
+    muted: "#b8f5ca",
+    swatch: "#22c55e"
+  },
+
+  blue: {
+    name: "Blue",
+    background: "#06182c",
+    glow1: "#1185fe",
+    glow2: "#67d8ff",
+    text: "#ffffff",
+    muted: "#b5ddff",
+    swatch: "#1185fe"
+  },
+
+  red: {
+    name: "Red",
+    background: "#240d12",
+    glow1: "#ef4444",
+    glow2: "#fb7185",
+    text: "#ffffff",
+    muted: "#ffc1c9",
+    swatch: "#ef4444"
+  },
+  
+  purple: {
+  name: "Purple",
+
+  pageBg: "#160b1f",
+  pageGlow1: "#a855f7",
+  pageGlow2: "#d8b4fe",
+
+  background: "#1b0d29",
+  glow1: "#a855f7",
+  glow2: "#d8b4fe",
+
+  text: "#ffffff",
+  muted: "#e9d5ff",
+
+  accent: "#a855f7",
+  accentLight: "#d8b4fe",
+
+  glassBg: "rgba(255,255,255,0.075)",
+  glassBorder: "rgba(255,255,255,0.14)",
+
+  inputBg: "rgba(18,5,30,0.55)",
+
+  swatch: "#a855f7"
+},
+
+  white: {
+    name: "White",
+    background: "#17202b",
+    glow1: "#ffffff",
+    glow2: "#dbeafe",
+    text: "#ffffff",
+    muted: "#dbe7f2",
+    swatch: "#ffffff"
   }
 };
 
-
-
-let selectedTheme = "pumpkin";
+let selectedTheme = "blue";
 
 
 function setProgress(percent) {
@@ -2217,39 +2268,6 @@ function createTile(
 }
 
 
-
-function drawGlitchImage(ctx, img, x, y, width, height, intensity = 3) {
-  // Image principale
-  ctx.drawImage(img, x, y, width, height);
-
-  ctx.save();
-
-  // Décalage subtil du canal rouge
-  ctx.globalCompositeOperation = "screen";
-  ctx.globalAlpha = 0.22;
-  ctx.drawImage(
-    img,
-    x - intensity,
-    y,
-    width,
-    height
-  );
-
-  // Décalage subtil du canal cyan
-  ctx.globalAlpha = 0.18;
-  ctx.drawImage(
-    img,
-    x + intensity,
-    y,
-    width,
-    height
-  );
-
-  ctx.restore();
-}
-
-
-
 function downloadImage() {
   const tiles = document.getElementById("tilesContainer");
 
@@ -2285,53 +2303,31 @@ function downloadImage() {
       ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
 
       const gradient1 = ctx.createRadialGradient(
-        760 * scale,
+        130 * scale,
         120 * scale,
         0,
-        760 * scale,
+        130 * scale,
         120 * scale,
         500 * scale
       );
-      gradient1.addColorStop(
-  0,
-  hexToRgba(theme.glow1, 0.95)
-);
-
-gradient1.addColorStop(
-  0.35,
-  hexToRgba(theme.glow1, 0.45)
-);
-
-gradient1.addColorStop(
-  1,
-  hexToRgba(theme.glow1, 0)
-);
+      gradient1.addColorStop(0, hexToRgba(theme.glow1, 0.45));
+      gradient1.addColorStop(0.4, hexToRgba(theme.glow1, 0.16));
+      gradient1.addColorStop(1, hexToRgba(theme.glow1, 0));
 
       ctx.fillStyle = gradient1;
       ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
 
       const gradient2 = ctx.createRadialGradient(
-        100 * scale,
-        820 * scale,
+        780 * scale,
+        800 * scale,
         0,
-        100 * scale,
-        820 * scale,
+        780 * scale,
+        800 * scale,
         500 * scale
       );
-      gradient2.addColorStop(
-  0,
-  hexToRgba(theme.glow2, 0.75)
-);
-
-gradient2.addColorStop(
-  0.4,
-  hexToRgba(theme.glow2, 0.3)
-);
-
-gradient2.addColorStop(
-  1,
-  hexToRgba(theme.glow2, 0)
-);
+      gradient2.addColorStop(0, hexToRgba(theme.glow2, 0.30));
+      gradient2.addColorStop(0.45, hexToRgba(theme.glow2, 0.10));
+      gradient2.addColorStop(1, hexToRgba(theme.glow2, 0));
 
       ctx.fillStyle = gradient2;
       ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
@@ -2343,20 +2339,6 @@ gradient2.addColorStop(
       const renderRestAndDownload = () => {
         const mosaicX = (finalSize - mosaicSize) / 2;
         const mosaicY = 100;
-
-
-
-if (spiderwebImage.complete && spiderwebImage.naturalWidth > 0) {
-  const webSize = 440 * scale;
-
-  ctx.drawImage(
-    spiderwebImage,
-    0,
-    0,
-    webSize,
-    webSize
-  );
-}
 
         ctx.save();
         ctx.shadowColor = "rgba(0,0,0,0.28)";
@@ -2371,35 +2353,15 @@ if (spiderwebImage.complete && spiderwebImage.naturalWidth > 0) {
           mosaicSize * scale
         );
         ctx.restore();
-		
-
-if (ghostImage.complete && ghostImage.naturalWidth > 0) {
-  const ghostSize = 330 * scale;
-  const offset = ghostSize * 0.33;
-
-  ctx.save();
-  ctx.globalAlpha = 0.25;
-
-  ctx.drawImage(
-    ghostImage,
-    finalCanvas.width - ghostSize + offset,
-    finalCanvas.height - ghostSize + offset,
-    ghostSize,
-    ghostSize
-  );
-
-  ctx.restore();
-}
 
         ctx.textAlign = "center";
-		ctx.fillStyle = theme.text;
+        ctx.fillStyle = theme.muted;
         ctx.font = "600 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
         ctx.fillText(
           "fralexander.github.io/bluesquare",
           finalCanvas.width / 2,
           850 * scale
         );
-		
 
         finalCanvas.toBlob(blob => {
           if (!blob) {
@@ -2420,13 +2382,10 @@ if (ghostImage.complete && ghostImage.naturalWidth > 0) {
         }, "image/png");
       };
 
-const logoImg = new Image();
-logoImg.src = selectedTheme === "violet"
-  ? "logo3.png"
-  : "logo2.png";
+      const logoImg = new Image();
+      logoImg.src = "logo.png";
 
-logoImg.onload = () => {
-
+      logoImg.onload = () => {
         const logoSize = 36 * scale;
         const logoSpacing = 16 * scale;
         const textWidth = ctx.measureText("BlueSquare").width;

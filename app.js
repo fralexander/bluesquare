@@ -13,38 +13,93 @@ const SCORE = {
 };
 
 const CARD_THEMES = {
-  noelRouge: {
-    name: "Red/Gold",
-    background: "#2a0a0f",
-    glow1: "#d4af37",
-    glow2: "#c1121f",
+  yellow: {
+    name: "Yellow",
+    background: "#17200b",
+    glow1: "#facc15",
+    glow2: "#fde68a",
     text: "#ffffff",
-    muted: "#f5deb3",
-    swatch: "linear-gradient(135deg, #c1121f 50%, #d4af37 50%)"
+    muted: "#fff4b8",
+    swatch: "#facc15"
+  },
+  
+  pink: {
+    name: "Pink",
+    background: "#1f1019",
+    glow1: "#ff66c4",
+    glow2: "#ff3399",
+    text: "#ffffff",
+    muted: "#f4a6d7",
+    swatch: "linear-gradient(135deg, #ff66c4 0%, #ff3399 100%)"
   },
 
-  noelVert: {
-    name: "Green/Red",
-    background: "#0b2416",
-    glow1: "#16a34a",
-    glow2: "#dc2626",
+  green: {
+    name: "Green",
+    background: "#071c13",
+    glow1: "#22c55e",
+    glow2: "#86efac",
     text: "#ffffff",
-    muted: "#d9f2dd",
-    swatch: "linear-gradient(135deg, #15803d 50%, #dc2626 50%)"
+    muted: "#b8f5ca",
+    swatch: "#22c55e"
   },
 
-  noelNuit: {
-    name: "Blue/White",
-    background: "#0a1230",
-    glow1: "#7dd3fc",
-    glow2: "#e0f2fe",
+  blue: {
+    name: "Blue",
+    background: "#06182c",
+    glow1: "#1185fe",
+    glow2: "#67d8ff",
     text: "#ffffff",
-    muted: "#cfe8ff",
-    swatch: "linear-gradient(135deg, #0a1230 50%, #7dd3fc 50%)"
+    muted: "#b5ddff",
+    swatch: "#1185fe"
+  },
+
+  red: {
+    name: "Red",
+    background: "#240d12",
+    glow1: "#ef4444",
+    glow2: "#fb7185",
+    text: "#ffffff",
+    muted: "#ffc1c9",
+    swatch: "#ef4444"
+  },
+  
+  purple: {
+  name: "Purple",
+
+  pageBg: "#160b1f",
+  pageGlow1: "#a855f7",
+  pageGlow2: "#d8b4fe",
+
+  background: "#1b0d29",
+  glow1: "#a855f7",
+  glow2: "#d8b4fe",
+
+  text: "#ffffff",
+  muted: "#e9d5ff",
+
+  accent: "#a855f7",
+  accentLight: "#d8b4fe",
+
+  glassBg: "rgba(255,255,255,0.075)",
+  glassBorder: "rgba(255,255,255,0.14)",
+
+  inputBg: "rgba(18,5,30,0.55)",
+
+  swatch: "#a855f7"
+},
+
+  white: {
+    name: "White",
+    background: "#17202b",
+    glow1: "#ffffff",
+    glow2: "#dbeafe",
+    text: "#ffffff",
+    muted: "#dbe7f2",
+    swatch: "#ffffff"
   }
 };
 
-let selectedTheme = "Red/Gold";
+let selectedTheme = "blue";
 
 
 function setProgress(percent) {
@@ -1440,7 +1495,6 @@ function createThemePicker() {
   wrapper.style.justifyContent = "center";
   wrapper.style.alignItems = "center";
   wrapper.style.gap = "12px";
-  wrapper.style.flexWrap = "wrap";
 
   for (const [key, theme] of Object.entries(CARD_THEMES)) {
     const button = document.createElement("button");
@@ -1460,7 +1514,9 @@ function createThemePicker() {
         ? "0 0 0 3px #ffffff, 0 0 0 5px rgba(17,133,254,0.65)"
         : "0 1px 5px rgba(0,0,0,0.25)";
     button.style.border =
-      "1px solid rgba(255,255,255,0.25)";
+      key === "white"
+        ? "1px solid #cbd5e1"
+        : "1px solid rgba(255,255,255,0.25)";
 
     button.addEventListener("click", () => {
       selectedTheme = key;
@@ -1623,9 +1679,9 @@ async function generateCircle() {
 
     setProgress(96);
 
-    const sortedContacts = calculateFinalScores(contacts);
+const sortedContacts = calculateFinalScores(contacts);
 
-    currentContacts = sortedContacts.slice(0, 28);
+  currentContacts = sortedContacts.slice(0, 28);
 
     if (
       sortedContacts.length === 0
@@ -1696,12 +1752,12 @@ async function generateCircle() {
     setProgress(100);
 
     if (downloadBtn) {
-      downloadBtn.style.display = "inline-block";
-    }
+    downloadBtn.style.display = "inline-block";
+  }
 
-    if (copyBtn) {
-      copyBtn.style.display = "inline-block";
-    }
+  if (copyBtn) {
+    copyBtn.style.display = "inline-block";
+  }
 
     createThemePicker();
 
@@ -2220,8 +2276,6 @@ function downloadImage() {
   }
 
   const theme = CARD_THEMES[selectedTheme];
-  const titleText = "BlueSquare";
-
   const finalSize = 900;
   const mosaicSize = 700;
   const scale = 2;
@@ -2278,18 +2332,6 @@ function downloadImage() {
       ctx.fillStyle = gradient2;
       ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
 
-      // neige derriere la mosaique
-      drawSnow(
-        ctx,
-        finalCanvas.width,
-        finalCanvas.height,
-        90,
-        3 * scale,
-        9 * scale,
-        0.8,
-        1234
-      );
-
       ctx.textBaseline = "middle";
       ctx.fillStyle = theme.text;
       ctx.font = "700 56px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
@@ -2312,21 +2354,8 @@ function downloadImage() {
         );
         ctx.restore();
 
-        // quelques flocons devant la mosaique
-        drawSnow(
-          ctx,
-          finalCanvas.width,
-          finalCanvas.height,
-          35,
-          2 * scale,
-          5 * scale,
-          0.7,
-          98765
-        );
-
         ctx.textAlign = "center";
         ctx.fillStyle = theme.muted;
-
         ctx.font = "600 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
         ctx.fillText(
           "fralexander.github.io/bluesquare",
@@ -2359,7 +2388,7 @@ function downloadImage() {
       logoImg.onload = () => {
         const logoSize = 36 * scale;
         const logoSpacing = 16 * scale;
-        const textWidth = ctx.measureText(titleText).width;
+        const textWidth = ctx.measureText("BlueSquare").width;
         const totalWidth = logoSize + logoSpacing + textWidth;
 
         const startX = (finalCanvas.width - totalWidth) / 2;
@@ -2375,7 +2404,7 @@ function downloadImage() {
 
         ctx.textAlign = "left";
         ctx.fillText(
-          titleText,
+          "BlueSquare",
           startX + logoSize + logoSpacing,
           titleY
         );
@@ -2386,7 +2415,7 @@ function downloadImage() {
       logoImg.onerror = () => {
         ctx.textAlign = "center";
         ctx.fillText(
-          titleText,
+          "BlueSquare",
           finalCanvas.width / 2,
           58 * scale
         );
@@ -2398,38 +2427,6 @@ function downloadImage() {
       tiles.style.background = originalInlineBackground;
       console.error("Unable to generate image:", error);
     });
-}
-
-
-// Dessine des flocons flous (degrades radiaux) ; "seed" rend la neige reproductible
-function drawSnow(ctx, width, height, count, minR, maxR, maxAlpha, seed) {
-  let s = seed;
-
-  const rand = () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-
-  ctx.save();
-
-  for (let i = 0; i < count; i++) {
-    const x = rand() * width;
-    const y = rand() * height;
-    const r = minR + rand() * (maxR - minR);
-    const a = 0.25 + rand() * (maxAlpha - 0.25);
-
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(255,255,255,${a})`);
-    g.addColorStop(0.5, `rgba(255,255,255,${a * 0.6})`);
-    g.addColorStop(1, "rgba(255,255,255,0)");
-
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.restore();
 }
 
 

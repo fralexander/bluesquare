@@ -4,6 +4,7 @@ const DAYS_TO_ANALYZE = 7;
 const MAX_CONTACTS = 28;
 const MIN_INTERACTIONS = 2;
 const POST_CONCURRENCY = 8;
+const OUTGOING_WEIGHT = 2;
 
 const SCORE = {
   like: 1,
@@ -562,7 +563,7 @@ function calculateFinalScores(
     )
     .map(contact => {
       contact.score =
-        contact.outgoingScore +
+        contact.outgoingScore * OUTGOING_WEIGHT +
         contact.incomingScore;
 
       return contact;

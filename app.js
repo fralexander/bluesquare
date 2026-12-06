@@ -15,72 +15,87 @@ const SCORE = {
 const CARD_THEMES = {
   yellow: {
     name: "Yellow",
-    background: "#0f1400",
-    glow1: "#fff200",
-    glow2: "#ffcc00",
+    background: "#17200b",
+    glow1: "#facc15",
+    glow2: "#fde68a",
     text: "#ffffff",
-    muted: "#fff966",
-    swatch: "linear-gradient(135deg, #fff200 0%, #ffaa00 100%)"
+    muted: "#fff4b8",
+    swatch: "#facc15"
   },
-
+  
   pink: {
     name: "Pink",
-    background: "#190412",
-    glow1: "#ff0099",
-    glow2: "#ff55cc",
+    background: "#1f1019",
+    glow1: "#ff66c4",
+    glow2: "#ff3399",
     text: "#ffffff",
-    muted: "#ff99e0",
-    swatch: "linear-gradient(135deg, #ff0099 0%, #ff0055 100%)"
+    muted: "#f4a6d7",
+    swatch: "linear-gradient(135deg, #ff66c4 0%, #ff3399 100%)"
   },
 
   green: {
     name: "Green",
-    background: "#02140a",
-    glow1: "#00ff66",
-    glow2: "#33ff99",
+    background: "#071c13",
+    glow1: "#22c55e",
+    glow2: "#86efac",
     text: "#ffffff",
-    muted: "#80ffbf",
-    swatch: "linear-gradient(135deg, #00ff66 0%, #00b84d 100%)"
+    muted: "#b8f5ca",
+    swatch: "#22c55e"
   },
 
   blue: {
     name: "Blue",
-    background: "#010d24",
-    glow1: "#00b7ff",
-    glow2: "#0066ff",
+    background: "#06182c",
+    glow1: "#1185fe",
+    glow2: "#67d8ff",
     text: "#ffffff",
-    muted: "#80dbff",
-    swatch: "linear-gradient(135deg, #00b7ff 0%, #0044ff 100%)"
+    muted: "#b5ddff",
+    swatch: "#1185fe"
   },
 
   red: {
     name: "Red",
-    background: "#1c0207",
-    glow1: "#ff002b",
-    glow2: "#ff4d6d",
+    background: "#240d12",
+    glow1: "#ef4444",
+    glow2: "#fb7185",
     text: "#ffffff",
-    muted: "#ff99ab",
-    swatch: "linear-gradient(135deg, #ff002b 0%, #c8001e 100%)"
+    muted: "#ffc1c9",
+    swatch: "#ef4444"
   },
-
+  
   purple: {
-    name: "Purple",
-    background: "#130324",
-    glow1: "#bf00ff",
-    glow2: "#e066ff",
-    text: "#ffffff",
-    muted: "#eb99ff",
-    swatch: "linear-gradient(135deg, #bf00ff 0%, #6a00ff 100%)"
-  },
+  name: "Purple",
+
+  pageBg: "#160b1f",
+  pageGlow1: "#a855f7",
+  pageGlow2: "#d8b4fe",
+
+  background: "#1b0d29",
+  glow1: "#a855f7",
+  glow2: "#d8b4fe",
+
+  text: "#ffffff",
+  muted: "#e9d5ff",
+
+  accent: "#a855f7",
+  accentLight: "#d8b4fe",
+
+  glassBg: "rgba(255,255,255,0.075)",
+  glassBorder: "rgba(255,255,255,0.14)",
+
+  inputBg: "rgba(18,5,30,0.55)",
+
+  swatch: "#a855f7"
+},
 
   white: {
     name: "White",
-    background: "#0c121d",
+    background: "#17202b",
     glow1: "#ffffff",
-    glow2: "#7dd3fc",
+    glow2: "#dbeafe",
     text: "#ffffff",
-    muted: "#bae6fd",
-    swatch: "linear-gradient(135deg, #ffffff 0%, #7dd3fc 100%)"
+    muted: "#dbe7f2",
+    swatch: "#ffffff"
   }
 };
 
@@ -128,14 +143,15 @@ async function apiGet(
     of Object.entries(params)
   ) {
     if (
-      value !== undefined &&
-      value !== null
-    ) {
-      query.set(
-        key,
-        value
-      );
-    }
+  value !== undefined &&
+  value !== null
+) {
+  if (Array.isArray(value)) {
+    value.forEach(v => query.append(key, v));
+  } else {
+    query.set(key, value);
+  }
+}
   }
 
   const response =
@@ -354,8 +370,7 @@ async function listRecords(
     const params = {
       repo: did,
       collection,
-      limit: 100,
-      reverse: true
+      limit: 100
     };
 
     if (cursor) {
@@ -2288,34 +2303,34 @@ function downloadImage() {
       ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
 
       const gradient1 = ctx.createRadialGradient(
-  120 * scale,
-  110 * scale,
-  0,
-  120 * scale,
-  110 * scale,
-  580 * scale
-);
-gradient1.addColorStop(0, hexToRgba(theme.glow1, 0.72));
-gradient1.addColorStop(0.42, hexToRgba(theme.glow1, 0.35));
-gradient1.addColorStop(1, hexToRgba(theme.glow1, 0));
+        130 * scale,
+        120 * scale,
+        0,
+        130 * scale,
+        120 * scale,
+        500 * scale
+      );
+      gradient1.addColorStop(0, hexToRgba(theme.glow1, 0.45));
+      gradient1.addColorStop(0.4, hexToRgba(theme.glow1, 0.16));
+      gradient1.addColorStop(1, hexToRgba(theme.glow1, 0));
 
-ctx.fillStyle = gradient1;
-ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+      ctx.fillStyle = gradient1;
+      ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
 
-const gradient2 = ctx.createRadialGradient(
-  790 * scale,
-  810 * scale,
-  0,
-  790 * scale,
-  810 * scale,
-  580 * scale
-);
-gradient2.addColorStop(0, hexToRgba(theme.glow2, 0.52));
-gradient2.addColorStop(0.48, hexToRgba(theme.glow2, 0.22));
-gradient2.addColorStop(1, hexToRgba(theme.glow2, 0));
+      const gradient2 = ctx.createRadialGradient(
+        780 * scale,
+        800 * scale,
+        0,
+        780 * scale,
+        800 * scale,
+        500 * scale
+      );
+      gradient2.addColorStop(0, hexToRgba(theme.glow2, 0.30));
+      gradient2.addColorStop(0.45, hexToRgba(theme.glow2, 0.10));
+      gradient2.addColorStop(1, hexToRgba(theme.glow2, 0));
 
-ctx.fillStyle = gradient2;
-ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+      ctx.fillStyle = gradient2;
+      ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
 
       ctx.textBaseline = "middle";
       ctx.fillStyle = theme.text;
@@ -2415,25 +2430,46 @@ ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
 }
 
 
-function hexToRgba(hex, alpha) {
-  if (typeof hex !== "string") {
-    return `rgba(255, 255, 255, ${alpha})`;
-  }
+function hexToRgba(
+  hex,
+  alpha
+) {
+  const value =
+    hex.replace(
+      "#",
+      ""
+    );
 
-  const value = hex.replace("#", "").trim();
-  if (value.length < 6) {
-    return `rgba(255, 255, 255, ${alpha})`;
-  }
+  const r =
+    parseInt(
+      value.substring(
+        0,
+        2
+      ),
+      16
+    );
 
-  const r = parseInt(value.substring(0, 2), 16);
-  const g = parseInt(value.substring(2, 4), 16);
-  const b = parseInt(value.substring(4, 6), 16);
+  const g =
+    parseInt(
+      value.substring(
+        2,
+        4
+      ),
+      16
+    );
 
-  if ([r, g, b].some(Number.isNaN)) {
-    return `rgba(255, 255, 255, ${alpha})`;
-  }
+  const b =
+    parseInt(
+      value.substring(
+        4,
+        6
+      ),
+      16
+    );
 
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  return (
+    `rgba(${r}, ${g}, ${b}, ${alpha})`
+  );
 }
 
 async function copyHandlesToClipboard() {
